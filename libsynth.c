@@ -17,8 +17,7 @@ Copyright (C) 2018,2019 Ryan Medeiros
     
 You may contact me at lofenyy (at) linuxmail (dot) org. 
 */
-//Only God knows now.
-double synth_Oscil(double increment, double shape, double pitch, double sample_rate)
+double synth_Sine(double increment, double shape, double pitch, double sample_rate)
 	{
 	double nincrement = fmod(increment, sample_rate /pitch);
 	
@@ -45,7 +44,7 @@ double synth_Sawtooth(double increment, double pitch, double sample_rate)
 	return 2* ( (increment*pitch /sample_rate) - floor((increment*pitch) /sample_rate) -0.5);
 	}
 
-double synth_Square(double X)
+double synth_Sin2Square(double X)
 	{
 	//Self explanitory?
 	if(X > 0)
@@ -62,20 +61,24 @@ double synth_Square(double X)
 		}
 	}
 
-double synth_Triangle(double X)
+double synth_Sin2Triangle(double X)
 	{
 	//The function for a triangle wave is "isin(sin(2*pi*x)) /2pi". Since
-	//Oscil is the input, X = sin(2*pi*X).
+	//Oscil is the input, X = sin(2*pi*X). When we simplify our function,
+	//we get:
 	return 2*asin(X) /M_PI;
 	}
 
 double synth_Env(double increment, double starttime, double startvol, double stopvol, double duration, double sample_rate)
 	{
+	//If the envelope isn't supposed to run, be completely open.
 	if((increment/sample_rate) < starttime)
 		{
 		return 1;
 		}
 	
+	//I was so proud of how well documented this was when I first wrote
+	//this and now I'm crying...
 	double C = (increment-(starttime*sample_rate)) /(duration*sample_rate);
 	
 	if( C < 1)
@@ -84,16 +87,8 @@ double synth_Env(double increment, double starttime, double startvol, double sto
 		}
 	else
 		{
+		//When we're no longer used, remain in this state. 
 		return stopvol;
-		}
-	}
-
-#include<stdio.h>
-double synth_Voice(double increment, char* sound, double pitch, double sample_rate)
-	{
-	if(sound == "ə")
-		{
-		printf("Bill!");
 		}
 	}
 	

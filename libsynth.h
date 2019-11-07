@@ -18,72 +18,48 @@ Copyright (C) 2018,2019 Ryan Medeiros
 You may contact me at lofenyy (at) linuxmail (dot) org. 
 */
 
+//Please read the provided HTML documentation. 
+
 /* Index:
-	1) Basics
-		1.1) Oscillator
+	1) Generators
+		1.1) PWM Sine
 		1.2) Noise
 		1.3) Sawtooth
-	2) Wave filters
-		2.1) Sine
-		2.2) Pulse/Square
-		2.3) Triangle
+	2) Wave-to-wave filters
+		2.1) Sine to Pulse/Square
+		2.2) Sine to Triangle
 	3) Utilities
 		3.1) Amplifier (planned)
-		3.2) Mixer (planned)
-		3.3) Envelope Generator
+		3.2) Envelope Generator
+		3.3) Note to frequency calculator
 	4) Frequency filters (planned)
 */
 
 #include<stdlib.h>
 #include<math.h>
 
-/* 1) Basics
-	1.1) Oscillator
-	1.2) Noise
+// 1) Basics
+//	1.1) Oscillator
+double synth_Sine(double increment, double shape, double pitch, double sample_rate);
 
-The oscillator and noise generator function as signal sources. They are
-generally to be used as the foundation that projects are built upon. They may
-also be used creatively to create interesting effects, such as adding a tremolo
-or vibrato effect. 
-
-Example:
-*/
-
-double synth_Oscil(double increment, double shape, double pitch, double sample_rate);
+//	1.2) Noise
 double synth_Noise();
 
-/*	1.3) Sawtooth
-The sawtooth wave seems far too complex to be implemented through a filter.
-I've decided to implement it as a source, and later via Fourier synthesis later
-on. 
-*/
-
+//	1.3) Sawtooth
 double synth_Sawtooth(double increment, double pitch, double sample_rate);
 
-/* 2) Wave filters
-Each of the basic wave forms commonly used in synthesis can be acheived by
-plugging an unmodified signal source, such as the oscillator, into a shape
-function. This is typically computationally cheaper than Fourier methods.
+// 2) Wave-to-wave filters
+//	2.1) Sine to Pulse/Square
+double synth_Sin2Square(double input);
 
-	2.1) Sine
-The sound returned from the oscillator function is a pure sine wave with an
-amplitude of 1 and a median of 0. There's no need for a shape function.
-	
-	2.2) Pulse/Square
-To adjust the pulse with, adjust the shape parameter on the oscillator. 
-*/
-
-double synth_Square(double input);
-
-//	2.3) Triangle
-
-double synth_Triangle(double input);
+//	2.2) Sine to Triangle
+double synth_Sin2Triangle(double input);
 
 // 3) Utilities
-//	3.3) Envelope Generator
-
+//	3.1) Envelope Generator
 double synth_Env(double increment, double starttime, double startvol, double stopvol, double duration, double sample_rate);
 
+//	3.2) Note to frequency calculator
 double note2freq(char* note, int octave);
 
 #include"libsynth.c"
